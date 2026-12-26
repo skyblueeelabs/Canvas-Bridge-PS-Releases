@@ -3,6 +3,50 @@
 
   const GH_API = "https://api.github.com/repos/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest";
   const GITEE_BASE = "https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases";
+  const THEME_STORAGE_KEY = "cb_site_theme";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    const toggleBtn = document.getElementById("themeToggleBtn");
+    if (toggleBtn) {
+      toggleBtn.textContent = isDark ? "☀ 浅色" : "🌙 深色";
+      toggleBtn.setAttribute("aria-label", isDark ? "切换到浅色主题" : "切换到深色主题");
+      toggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+  }
+
+  function setupThemeToggle() {
+    let initialTheme = "light";
+    try {
+      if (localStorage.getItem(THEME_STORAGE_KEY) === "dark") {
+        initialTheme = "dark";
+      }
+    } catch (_) {
+      // 存储受限时回退默认浅色主题
+    }
+
+    applyTheme(initialTheme);
+
+    const toggleBtn = document.getElementById("themeToggleBtn");
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const currentIsDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = currentIsDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch (_) {
+        // 忽略受限存储写入失败
+      }
+    });
+  }
 
   function formatSize(bytes) {
     if (!bytes || bytes <= 0) return "";
@@ -86,6 +130,7 @@
     });
   }
 
+  setupThemeToggle();
   hydrateLatestRelease();
   setupLightbox();
 })();

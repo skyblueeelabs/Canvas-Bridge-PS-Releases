@@ -9,6 +9,15 @@
     content="面向 Cosplay 后期修图师、人像摄影、插画与日常 P 图玩家的 Photoshop AI 伴侣：框选局部改色去杂物、0 像素误差回贴图层、锁形保边不换脸、收藏分组随手复用，自带 Key 免费用。"
   />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("cb_site_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -33,6 +42,15 @@
         <a href="#changelog">更新记录</a>
       </nav>
       <div class="nav-cta">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="btn btn-theme btn-sm"
+          aria-label="切换到深色主题"
+          aria-pressed="false"
+        >
+          🌙 深色
+        </button>
         <a
           id="navDownloadBtn"
           href="https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases/download/v0.1.1/Canvas-Bridge-PS_0.1.1_x64-setup.exe"
