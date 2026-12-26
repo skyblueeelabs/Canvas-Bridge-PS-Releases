@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Bridge PS — 面向 Photoshop 的 0px 精准 AI 局部修图伴侣</title>
+  <meta
+    name="description"
+    content="Canvas Bridge PS 是一款基于 Rust + Tauri 2 + Photoshop UXP 桥接打造的轻量 Windows 桌面伴侣，支持 0 像素误差选区回贴、锁形保边、12+ 主流 AI 供应商、收藏分组与 Gitee/GitHub 双源自动更新。"
+  />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/icon.png" alt="Canvas Bridge PS" class="brand-icon" />
+        <span class="brand-text">
+          <strong>Canvas Bridge PS</strong>
+          <span class="ver-badge" id="navVersion">v0.1.1</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#precision">精准回贴</a>
+        <a href="#features">核心能力</a>
+        <a href="#workbench">双栏工作台</a>
+        <a href="#quickstart">快速上手</a>
+        <a href="#changelog">更新日志</a>
+      </nav>
+      <div class="nav-cta">
+        <a
+          id="navDownloadBtn"
+          href="https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary btn-sm"
+        >
+          立即下载
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>Windows Photoshop 2025 (26.0+) 专属伴侣 · Rust + Tauri 2 原生构建</span>
+        </div>
+
+        <h1 class="hero-title">
+          选区即所见，<span class="text-gradient">0 像素误差</span>回贴 Photoshop
+        </h1>
+
+        <p class="hero-subtitle">
+          把你常用的 AI 生图与对话模型直接桥接到 Photoshop。框选局部、锁形防变形修图、多模型同批对比、星标收藏分组，一键严丝合缝贴回新图层——安装包仅约 4.5 MB，无需管理员权限。
+        </p>
+
+        <div class="hero-actions">
+          <a
+            id="btnGiteeDownload"
+            href="https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases/download/v0.1.1/Canvas-Bridge-PS_0.1.1_x64-setup.exe"
+            class="btn btn-primary btn-lg"
+          >
+            <span class="btn-icon">⚡</span>
+            <span>国内高速下载（Gitee）</span>
+            <span class="btn-sub" id="giteeVerLabel">v0.1.1 · Windows x64</span>
+          </a>
+          <a
+            id="btnGithubDownload"
+            href="https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest/download/Canvas-Bridge-PS_0.1.1_x64-setup.exe"
+            class="btn btn-secondary btn-lg"
+          >
+            <span class="btn-icon">↓</span>
+            <span>GitHub 官方下载</span>
+            <span class="btn-sub" id="githubSizeLabel">NSIS 安装包</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>✓ 支持 Photoshop 2025 / 26.0+（含保留 UXP 的版本）</span>
+          <span>✓ API Key 本机 DPAPI 加密 + 便携迁移</span>
+          <span>✓ Gitee / GitHub 双源签名自动更新</span>
+        </div>
+
+        <!-- Hero Showcase Frame -->
+        <div class="showcase-frame hero-frame">
+          <div class="frame-chrome">
+            <span class="chrome-dots"><i></i><i></i><i></i></span>
+            <span class="chrome-title">Photoshop 画布选区捕获 ↔ Canvas Bridge PS 相对位置锁定伴侣</span>
+            <span class="chrome-tag">UXP Bridge · 127.0.0.1</span>
+          </div>
+          <img
+            src="./assets/showcase-hero.jpg"
+            alt="Canvas Bridge PS 与 Photoshop 协同工作主界面示例"
+            class="showcase-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Providers Strip -->
+    <section class="providers-band">
+      <div class="container">
+        <p class="band-label">内置 12 家主流厂商官方配置与图标 · 兼容任意 OpenAI / Gemini 中转接口</p>
+        <div class="providers-grid">
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/openai.svg" alt="OpenAI" /></span><span>OpenAI</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/gemini.svg" alt="Gemini" /></span><span>Google Gemini</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/dashscope.svg" alt="阿里云百炼" /></span><span>阿里云百炼</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/ark.svg" alt="火山方舟" /></span><span>火山方舟</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/bigmodel.svg" alt="智谱 BigModel" /></span><span>智谱 BigModel</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/siliconflow.svg" alt="硅基流动" /></span><span>硅基流动</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/hunyuan.svg" alt="腾讯混元" /></span><span>腾讯混元</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/deepseek.svg" alt="DeepSeek" /></span><span>DeepSeek</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/moonshot.svg" alt="Kimi" /></span><span>Kimi</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/minimax.svg" alt="MiniMax" /></span><span>MiniMax</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/longcat.svg" alt="LongCat" /></span><span>美团 LongCat</span></div>
+          <div class="prov-chip"><span class="prov-badge"><img src="./assets/providers/mimo.svg" alt="小米 MiMo" /></span><span>小米 MiMo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precision Local Edit Showcase -->
+    <section id="precision" class="section">
+      <div class="container split-showcase">
+        <div class="split-visual">
+          <div class="showcase-frame precision-frame">
+            <img
+              src="./assets/showcase-precision.jpg"
+              alt="0 像素误差局部修改前后对比示例"
+              class="showcase-img"
+              loading="lazy"
+            />
+            <div class="telemetry-pill">
+              <span class="tel-ok">●</span>
+              <code>DPI 自适应 · 目标=(430,668) · 误差=(Δx=0, Δy=0, Δw=0, Δh=0)</code>
+            </div>
+          </div>
+        </div>
+        <div class="split-copy">
+          <span class="section-eyebrow">PRECISION ALIGNMENT</span>
+          <h2>局部修改绝不跑偏，告别 300 DPI 位移与变形烦恼</h2>
+          <p class="section-desc">
+            专为 Photoshop 精修链路重写 UXP 置入引擎，从选区捕获、提示词约束到图层回贴全链路闭环校准，保证每一次局部改色、替换或去杂物都能丝滑衔接原画布。
+          </p>
+          <ul class="check-list">
+            <li>
+              <strong>闭环自适应 0px 回贴</strong>
+              <span>解耦缩放与像素平移，最多 4 轮实测边界步进自校准，彻底免疫非 72 DPI（如 300 DPI 印刷图）偏移，日志实时输出像素误差核验。</span>
+            </li>
+            <li>
+              <strong>活动选区暂存与无损恢复</strong>
+              <span>置入前自动将选区暂存至临时通道，避免选区干扰置入中心，回贴完成后原样恢复蚂蚁线并自动清理临时通道。</span>
+            </li>
+            <li>
+              <strong>「锁形保边」+ 局部修图专用 AI 润饰</strong>
+              <span>默认开启防变形、保轮廓、保原画风约束，禁止乱加“写实摄影 / 8K”破坏原画风格，并内置 8 套高频修图模板。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Core Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">CORE FEATURES</span>
+          <h2>为真实 Photoshop 工作流打磨的每一处细节</h2>
+          <p class="section-desc">没有臃肿插件包袱，也不遮挡你的图层与属性面板，专注高效率出图与修图。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="card-icon icon-cyan">🧲</div>
+            <h3>相对位置锁定跟随 PS</h3>
+            <p>拖到你顺手的任意位置一键锁定，按相对比例跟随 Photoshop 窗口移动与缩放，不再死板贴右边遮挡图层面板。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-indigo">⚡</div>
+            <h3>多模型同批并发对比</h3>
+            <p>一次出 1 / 2 / 4 张，可为每张独立指定不同供应商与模型（如同时跑 Wan2.7 与 MiniMax），并支持原图分割对比与 500% 滚轮真缩放。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-amber">★</div>
+            <h3>结果图收藏与历史分组</h3>
+            <p>好用的提示词与模型组合在出图卡片右上角一键星标收藏，历史页支持自定义分组、折叠区块与关键词检索，收藏记录永久保留不误删。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-emerald">🛡️</div>
+            <h3>下载重试与系统证书兼容</h3>
+            <p>生图与结果图下载自动原地重试，代理异常时自动直连阿里云 OSS 兜底，内置 Windows 系统根证书支持，跨电脑、公司内网同样稳定。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-violet">🔐</div>
+            <h3>DPAPI 本地加密与一键迁移</h3>
+            <p>本机 API Key 走 Windows DPAPI 自动加密落盘；换电脑时一键导出便携 JSON 配置，新机导入后自动恢复全部供应商并重新加密。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-rose">🚀</div>
+            <h3>D 盘便携落盘与双源热更新</h3>
+            <p>安装与 <code>AppData</code> / <code>Images</code> 默认落盘 D 盘清晰分离不占 C 盘；内置 minisign 签名校验自动更新，支持 Gitee 国内镜像与 GitHub 自由切换。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wide Workbench Showcase -->
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">ADAPTIVE STUDIO WORKBENCH</span>
+          <h2>小窗轻伴侣，拉宽秒变双栏 AI 工作台</h2>
+          <p class="section-desc">
+            窄窗形态安静贴身陪伴修图；窗口拉宽至 780px 以上自动切换左输入控制 + 右高清输出舞台，支持 2×2 画廊、大图原图拖动对比、星标收藏与底部批次切换条。
+          </p>
+        </div>
+
+        <div class="showcase-frame workbench-frame">
+          <div class="frame-chrome">
+            <span class="chrome-dots"><i></i><i></i><i></i></span>
+            <span class="chrome-title">Canvas Bridge PS — 宽屏双栏工作台（多图画廊 · 收藏标星 · 批次切换）</span>
+            <span class="chrome-tag">Dark / Light 双主题</span>
+          </div>
+          <img
+            src="./assets/showcase-workbench.jpg"
+            alt="Canvas Bridge PS 宽屏双栏工作台多图对比与收藏示例"
+            class="showcase-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Quickstart -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">QUICK START</span>
+          <h2>三步开启 Photoshop AI 精准修图</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>下载安装（~4.5 MB）</h3>
+            <p>运行 NSIS 安装包（当前用户安装，无需管理员权限），默认安装至 <code>D:\Canvas Bridge PS</code>，配置与图片自动分目录存放。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>一键装入 PS 桥接插件</h3>
+            <p>启动软件点击顶部「一键安装桥接插件」（自动探测标准版/便携版 PS），重启 Photoshop 后在 <strong>增效工具 → Canvas Bridge 桥接器</strong> 打开面板。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>框选 → 生图 → 0px 回贴</h3>
+            <p>在「供应商」填入接口地址与 API Key 点「刷新模型」选好模型，回到 PS 框选局部即可一键捕获、AI 修改并精准贴回新图层。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog -->
+    <section id="changelog" class="section">
+      <div class="container changelog-wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">RELEASE NOTES</span>
+          <h2>最近版本更新</h2>
+        </div>
+
+        <div class="release-list">
+          <article class="release-card latest">
+            <div class="release-head">
+              <div class="release-title">
+                <strong id="latestReleaseTag">v0.1.1</strong>
+                <span class="tag-latest">最新版本</span>
+              </div>
+              <span class="release-date" id="latestReleaseDate">2026-12-26</span>
+            </div>
+            <ul id="latestReleaseNotes">
+              <li><strong>局部选区 0px 精准闭环回贴</strong>：解耦缩放与位移、暂存/恢复活动选区、4 轮实测像素步进自校准，彻底解决非 72 DPI 文档偏移，并在日志输出 <code>Δx/Δy/Δw/Δh</code> 核验。</li>
+              <li><strong>结果图收藏与历史分组</strong>：生成卡片与工作台右上角一键星标收藏，历史页支持自定义分组、折叠区块与搜索，收藏记录永久保留不误删。</li>
+              <li><strong>局部修图防变形升级</strong>：新增默认开启的「锁形保边」开关、局部修图专用 AI 润饰规则，内置通用预设扩充至 8 个。</li>
+              <li><strong>官方品牌图标与下载容错</strong>：12 家供应商全部升级官方 SVG 图标；供应商表单外置「刷新模型」且底部下拉自适应向上弹出；结果图下载支持 3 次重试、直连兜底与 Windows 系统根证书。</li>
+              <li><strong>防误触优化</strong>：提示词清空与历史提示词清空均增加二次确认弹窗，历史提示词支持逐条单独删除。</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-head">
+              <div class="release-title">
+                <strong>v0.1.0</strong>
+              </div>
+              <span class="release-date">2026-12-25</span>
+            </div>
+            <ul>
+              <li>首个正式版本发布：支持 Photoshop 2025 (26.0+) UXP 桥接、OpenAI 兼容 / Gemini 协议、多模型按张分配与并发生成。</li>
+              <li>支持相对位置锁定跟随 PS、宽屏双栏工作台、100%–500% 真缩放原图分割对比。</li>
+              <li>支持 Windows DPAPI 本地加密、便携 JSON 跨机迁移、D 盘默认落盘与 Gitee / GitHub 双源签名自动更新。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Bottom Download CTA -->
+        <div class="cta-box">
+          <div>
+            <h3>准备好体验 0 像素误差的 Photoshop AI 修图了吗？</h3>
+            <p>免费使用，自带 API Key 直连各大厂商，无中转抽成、无账号绑定。</p>
+          </div>
+          <div class="cta-actions">
+            <a
+              id="ctaGiteeBtn"
+              href="https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
+              ⚡ Gitee 国内镜像下载
+            </a>
+            <a
+              id="ctaGithubBtn"
+              href="https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary"
+            >
+              GitHub Releases
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/icon.png" alt="" class="footer-icon" />
+        <span>Canvas Bridge PS · Built with Rust, Tauri 2 &amp; Photoshop UXP</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases" target="_blank" rel="noopener">Gitee 国内镜像</a>
+        <a href="https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases" target="_blank" rel="noopener">发布说明</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
