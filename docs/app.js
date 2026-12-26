@@ -35,18 +35,17 @@
 
       if (navVer) navVer.textContent = tag;
       if (latestTag) latestTag.textContent = tag;
-      if (giteeVer) giteeVer.textContent = `${tag} · Windows x64`;
 
       if (data.published_at && latestDate) {
         latestDate.textContent = String(data.published_at).slice(0, 10);
       }
 
       if (setupAsset) {
+        const sizeText = formatSize(setupAsset.size);
+        if (giteeVer) giteeVer.textContent = sizeText ? `${tag} · ${sizeText}` : tag;
+        if (githubSize) githubSize.textContent = sizeText ? `${tag} · ${sizeText}` : tag;
         if (btnGithub && setupAsset.browser_download_url) {
           btnGithub.setAttribute("href", setupAsset.browser_download_url);
-        }
-        if (githubSize && setupAsset.size) {
-          githubSize.textContent = `${tag} · ${formatSize(setupAsset.size)}`;
         }
         const giteeDirect = `${GITEE_BASE}/download/${encodeURIComponent(tag)}/${encodeURIComponent(setupAsset.name)}`;
         if (btnGitee) btnGitee.setAttribute("href", giteeDirect);
@@ -57,5 +56,36 @@
     }
   }
 
+  function setupLightbox() {
+    const box = document.getElementById("lightbox");
+    const imgEl = document.getElementById("lightboxImg");
+    const capEl = document.getElementById("lightboxCaption");
+    const closeBtn = document.getElementById("lightboxClose");
+    if (!box || !imgEl || !capEl) return;
+
+    function close() {
+      box.hidden = true;
+      imgEl.src = "";
+    }
+
+    document.querySelectorAll("img.zoomable").forEach((img) => {
+      img.addEventListener("click", () => {
+        imgEl.src = img.getAttribute("src") || "";
+        imgEl.alt = img.getAttribute("alt") || "";
+        capEl.textContent = img.getAttribute("alt") || "";
+        box.hidden = false;
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    box.addEventListener("click", (e) => {
+      if (e.target === box) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !box.hidden) close();
+    });
+  }
+
   hydrateLatestRelease();
+  setupLightbox();
 })();

@@ -1,56 +1,46 @@
 <div align="center">
 
-<img src="./docs/assets/icon.png" alt="Canvas Bridge PS" width="88" height="88" />
+<img src="./docs/assets/icon.png" alt="Canvas Bridge PS" width="84" height="84" />
 
 # Canvas Bridge PS
 
-**面向 Windows Photoshop（2025 / 26.0+）的 0 像素误差 AI 局部修图与图层回贴伴侣**
+**给 Coser 后期、人像摄影、插画与日常修图党做的 Photoshop AI 局部修图小伴侣**
 
-[![官网与介绍](https://img.shields.io/badge/官方网站-GitHub%20Pages-6366f1?style=for-the-badge)](https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/)
-[![最新版本](https://img.shields.io/github/v/release/SkyblueeeLabs/Canvas-Bridge-PS-Releases?style=for-the-badge&color=06b6d4&label=GitHub%20Release)](https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest)
+[![访问官网](https://img.shields.io/badge/产品官网-查看真机截图与下载-10b981?style=for-the-badge)](https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/)
+[![最新版本](https://img.shields.io/github/v/release/SkyblueeeLabs/Canvas-Bridge-PS-Releases?style=for-the-badge&color=0ea5e9&label=GitHub%20Release)](https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest)
 [![国内高速镜像](https://img.shields.io/badge/国内高速下载-Gitee%20镜像-c71d23?style=for-the-badge)](https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases)
 
 </div>
 
 ---
 
-> **提示**：本仓库仅用于公开发布安装包、自动更新清单（`latest.json`）及产品官网（GitHub Pages），不含项目源代码。
+> 本仓库仅用于发布安装包、双源更新清单与产品官网（GitHub Pages），不含源代码。
+
+## 真机界面预览
 
 <p align="center">
-  <img src="./docs/assets/showcase-hero.jpg" alt="Canvas Bridge PS 与 Photoshop 协同工作示例" width="100%" />
+  <img src="./docs/assets/real-workbench.png" alt="宽屏双栏工作台真实截图" width="100%" />
 </p>
 
-## 下载安装
+| 窄窗伴侣模式（贴身不挡 PS 图层） | 历史收藏分组（常用配方一键复用） | 供应商管理（12 家官方图标 + 一键刷新） |
+| :---: | :---: | :---: |
+| <img src="./docs/assets/real-companion.png" alt="窄窗伴侣模式真实截图" width="100%" /> | <img src="./docs/assets/real-history.png" alt="历史收藏分组真实截图" width="100%" /> | <img src="./docs/assets/real-suppliers.png" alt="供应商管理真实截图" width="100%" /> |
 
-| 下载渠道 | 推荐场景 | 入口 |
-| :--- | :--- | :--- |
-| **产品官网（推荐）** | 查看功能介绍 + 自动获取最新双源直链 | [访问 Canvas Bridge PS 官网](https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/) |
-| **Gitee 国内高速镜像** | 中国大陆网络直连高速下载 | [前往 Gitee Releases](https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases) |
-| **GitHub 官方 Releases** | 海外网络 / 查看完整附件与便携版 | [前往 GitHub Releases](https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest) |
+## 核心功能
 
-## 核心特性
+- **🎯 0 像素误差精准回贴**：不管清 Coser 假发碎毛、去漫展穿帮、局部改美甲/美瞳/发色，还是人像皮肤微修与静物修补，300 DPI 高清图也能闭环自校准贴回 `Δx=0, Δy=0` 新图层，自动保留原蚂蚁线选区。
+- **📐 锁形保边 + 局部修图专用润饰**：默认开启防变形、保轮廓、保原画风约束，不破坏原图线条质感；内置 8 套常用修图预设。
+- **🧲 相对位置锁定跟随 PS**：拖到顺手位置一键锁住，按比例跟随 PS 移动缩放，不遮挡右侧图层面板；拉宽窗口自动切换双栏工作台。
+- **★ 收藏与自定义历史分组**：出图卡片右上角一键星标收藏，支持建「Coser 后期」「人像精修」「局部改色」等分组，永久保留不被误删。
+- **🔌 12+ 厂商自带 Key 直连**：内置 OpenAI、Gemini、阿里云百炼、火山方舟、智谱、硅基流动、腾讯混元、DeepSeek、Kimi、MiniMax、美团 LongCat、小米 MiMo 及任意中转，本机 DPAPI 加密，支持导出/导入跨电脑迁移。
+- **🚀 国内直连自动更新**：支持 Gitee 国内镜像优先 + GitHub 兜底，minisign 签名校验一键升级。
 
-### 🎯 0 像素误差闭环回贴 & 锁形保边
-<p align="center">
-  <img src="./docs/assets/showcase-precision.jpg" alt="0px 局部精修对比示例" width="100%" />
-</p>
+## 下载与快速上手
 
-- **免疫 300 DPI 偏移**：缩放与像素平移解耦，4 轮实测步进自校准收敛至 `Δx=0, Δy=0, Δw=0, Δh=0`，日志实时可查。
-- **无损选区保护**：回贴前自动暂存活动选区至临时通道，完成后原样恢复蚂蚁线。
-- **锁形保边 + 局部修图润饰**：默认开启防变形/保轮廓/保原画风约束，内置 8 套高频修图预设。
+- **产品官网（推荐）**：https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/
+- **Gitee 国内直连**：https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases
+- **GitHub 官方**：https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest
 
-### 🖥️ 窄窗轻伴侣 ↔ 宽屏双栏工作台
-<p align="center">
-  <img src="./docs/assets/showcase-workbench.jpg" alt="Canvas Bridge PS 宽屏双栏工作台" width="100%" />
-</p>
-
-- **相对位置锁定跟随 PS**：拖到顺手位置一键锁定，按比例跟随 PS 移动缩放，不遮挡图层面板。
-- **12+ 官方品牌 AI 供应商**：内置 OpenAI、Google Gemini、阿里云百炼、火山方舟、智谱、硅基流动、腾讯混元、DeepSeek、Kimi、MiniMax、美团 LongCat、小米 MiMo 官方图标与配置，兼容任意 OpenAI / Gemini 中转。
-- **收藏与历史分组**：出图卡片一键星标收藏好用的提示词与模型组合，支持自定义分组与关键词检索，收藏永久保留不被清理。
-- **安全与自动更新**：本机 API Key 通过 Windows DPAPI 加密，支持便携 JSON 导出/导入跨电脑迁移；内置 minisign 签名校验，支持 Gitee / GitHub 双源自动更新。
-
-## 快速上手
-
-1. 下载并运行 `Canvas-Bridge-PS_<版本>_x64-setup.exe`（当前用户安装，无需管理员权限，默认落盘 `D:\Canvas Bridge PS`）。
-2. 启动软件，点击顶部引导「一键安装桥接插件」（便携版 PS 可手动指定目录）。
-3. 重启 Photoshop（需 **2025 / 26.0+** 且保留 UXP 运行时），在 **增效工具 → Canvas Bridge 桥接器** 打开面板即可使用。
+1. 下载运行 `Canvas-Bridge-PS_<版本>_x64-setup.exe`（~4.5 MB，无需管理员权限，默认装在 `D:\Canvas Bridge PS`）。
+2. 启动软件点击顶部「一键安装桥接插件」（支持 Photoshop **2025 / 26.0+** 及保留 UXP 的版本）。
+3. 重启 Photoshop，在 **增效工具 → Canvas Bridge 桥接器** 打开面板，填入自己的 API Key 即可开修。
