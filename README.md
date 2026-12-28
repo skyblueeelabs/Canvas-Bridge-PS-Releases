@@ -8,7 +8,7 @@
 
 [![国内镜像站](https://img.shields.io/badge/国内镜像站-免代理高速直连-10b981?style=for-the-badge)](https://1j8rgqux2ygtj.space.mcode.cn)
 [![官网](https://img.shields.io/badge/官网-GitHub%20Pages-6366f1?style=for-the-badge)](https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/)
-[![最新版本](https://img.shields.io/github/v/release/SkyblueeeLabs/Canvas-Bridge-PS-Releases?style=for-the-badge&color=0ea5e9&label=GitHub%20Release)](https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest)
+[![最新版本](https://img.shields.io/github/v/release/skyblueeelabs/Canvas-Bridge-PS-Releases?style=for-the-badge&color=0ea5e9&label=GitHub%20Release)](https://github.com/skyblueeelabs/Canvas-Bridge-PS-Releases/releases/latest)
 [![国内高速镜像](https://img.shields.io/badge/国内高速下载-Gitee%20镜像-c71d23?style=for-the-badge)](https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases)
 
 </div>
@@ -44,7 +44,7 @@
 | **🌐 国内镜像站（推荐）** | https://1j8rgqux2ygtj.space.mcode.cn | 国内网络免代理直开，展示产品介绍、真机截图并自动拉取 Gitee 最新直链安装包 |
 | **🌐 官网（GitHub Pages）** | https://skyblueeelabs.github.io/Canvas-Bridge-PS-Releases/ | 海外或代理网络访问，对接 GitHub Releases 官方下载 |
 | **⚡ Gitee 国内高速下载** | https://gitee.com/skyblueee_1024/Canvas-Bridge-PS-Releases/releases | 国内直连下载签名 NSIS 安装包与校验文件 |
-| **📦 GitHub Releases** | https://github.com/SkyblueeeLabs/Canvas-Bridge-PS-Releases/releases/latest | 完整版本历史、NSIS 安装包与便携版下载 |
+| **📦 GitHub Releases** | https://github.com/skyblueeelabs/Canvas-Bridge-PS-Releases/releases/latest | 完整版本历史、NSIS 安装包与便携版下载 |
 
 ### 快速上手
 
